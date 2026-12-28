@@ -70,12 +70,13 @@ const partners = [
 ];
 
 const clients = [
+    { name: "Value Plus", logo: "/clients/value_plus.webp" },
     { name: "Century", logo: "/clients/bawana.png" },
+    { name: "Merino", logo: "/clients/vishal.png" },
     { name: "Hettich", logo: "/clients/one.png" },
     { name: "Actiontesa", logo: "/clients/strategic.png" },
     { name: "Bosch", logo: "/clients/sun_twilight.png" },
     { name: "Hafele", logo: "/clients/town.png" },
-    { name: "Merino", logo: "/clients/vishal.png" },
 ];
 
 

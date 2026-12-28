@@ -25,7 +25,7 @@ const cardVariants = {
 };
 
 export default function TrustedClients() {
-  const [index, setIndex] = useState(0);
+  const [page, setPage] = useState(0);
   const [cardsPerView, setCardsPerView] = useState(3);
 
   // Detect screen size and adjust cards
@@ -45,16 +45,22 @@ export default function TrustedClients() {
     return () => window.removeEventListener("resize", updateCardsPerView);
   }, []);
 
-  // Auto-rotate clients
+  // Advance one client at a time so every transition keeps the row full.
   useEffect(() => {
+    setPage(0);
+  }, [cardsPerView]);
+
+  useEffect(() => {
+    const pageCount = Math.ceil(clients.length / cardsPerView);
     const interval = setInterval(() => {
-      setIndex((prev) => (prev + cardsPerView) % clients.length);
+      setPage((prev) => (prev + 1) % pageCount);
     }, 3000);
 
     return () => clearInterval(interval);
   }, [cardsPerView]);
 
-  const visibleClients = clients.slice(index, index + cardsPerView);
+  // Show each client once per cycle; the final page may contain fewer cards.
+  const visibleClients = clients.slice(page * cardsPerView, (page + 1) * cardsPerView);
 
   return (
     <section className="py-24 bg-gray-50 dark:bg-gray-800 transition-colors duration-500">
@@ -77,7 +83,7 @@ export default function TrustedClients() {
           <AnimatePresence mode="wait">
             {visibleClients.map((partner) => (
               <motion.div
-                key={partner.name + index}
+                key={`${page}-${partner.name}`}
                 className="flex-shrink-0 flex items-center justify-center bg-gray-100 dark:bg-gray-700 rounded-xl shadow-lg p-6 h-40"
                 variants={cardVariants}
                 initial="initial"

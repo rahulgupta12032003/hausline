@@ -60,6 +60,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning={true}>
       <body
+        suppressHydrationWarning={true}
         className={`${inter.variable} ${gothicA1.variable} ${poppins.variable} ${playfairDisplay.variable} ${nanumMyeongjo.variable} antialiased font-inter`}
       >
         {children}
